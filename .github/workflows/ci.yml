@@ -29,7 +29,7 @@ jobs:
       - name: Talk to mini-redis with the real redis-cli
         run: |
           python -m miniredis --port 6390 &
-          sleep 1
+          for i in $(seq 1 30); do redis-cli -p 6390 PING 2>/dev/null | grep -q PONG && break; sleep 0.5; done
           test "$(redis-cli -p 6390 PING)" = "PONG"
           redis-cli -p 6390 SET greeting hello
           test "$(redis-cli -p 6390 GET greeting)" = "hello"
