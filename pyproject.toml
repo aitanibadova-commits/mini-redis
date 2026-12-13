@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -15,7 +15,7 @@ authors = [{ name = "Maga" }]
 miniredis = "miniredis.__main__:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "redis>=5"]
+dev = ["pytest>=9.2.0", "redis>=8.2.0"]
 
 [tool.setuptools]
 packages = ["miniredis"]
